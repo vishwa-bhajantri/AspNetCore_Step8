@@ -7,6 +7,8 @@ builder.Services.AddControllers();
 
 builder.Services.AddEndpointsApiExplorer();
 
+builder.Services.AddAuthentication().AddCookie();
+
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddOpenApi();

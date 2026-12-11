@@ -1,4 +1,6 @@
-﻿using System.Security.Claims;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Security.Claims;
 
 namespace Project_Step8.Middleware
 {
@@ -17,7 +19,9 @@ namespace Project_Step8.Middleware
             var user = context.User;
 
 
-            string? userName = context.Request.Headers["UserName"];
+            //string? userName = context.Request.Headers["UserName"];
+
+            string userName = "Vishwa";
 
             if (userName == "Vishwa")
             {
@@ -32,7 +36,14 @@ namespace Project_Step8.Middleware
                      };
 
                 var identity = new ClaimsIdentity(claims, "CustomAuthentication");
-                context.User = new ClaimsPrincipal(identity);
+
+                //context.User = new ClaimsPrincipal(identity);
+
+                var principal = new ClaimsPrincipal(identity);
+
+                await context.SignInAsync(principal);
+
+                context.User = principal;
 
                 var isAuthentionAfter = context.User.Identity?.IsAuthenticated;
 
