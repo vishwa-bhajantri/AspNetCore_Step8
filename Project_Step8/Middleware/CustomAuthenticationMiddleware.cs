@@ -19,11 +19,11 @@ namespace Project_Step8.Middleware
             var user = context.User;
 
 
-            //string? userName = context.Request.Headers["UserName"];
+            string? CompanyName = context.Request.Headers["CompanyName"];
 
-            string userName = "Vishwa";
+            //string userName = "Vishwa";
 
-            if (userName == "Vishwa")
+            if (CompanyName == "Misard")
             {
                 var isAuthentionBefore = context.User.Identity?.IsAuthenticated;
 
