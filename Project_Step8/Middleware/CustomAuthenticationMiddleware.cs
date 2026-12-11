@@ -1,0 +1,44 @@
+﻿using System.Security.Claims;
+
+namespace Project_Step8.Middleware
+{
+    public class CustomAuthenticationMiddleware
+    {
+        private readonly RequestDelegate _next;
+
+        public CustomAuthenticationMiddleware(RequestDelegate next)
+        {
+            _next = next;
+        }
+
+
+        public async Task InvokeAsync(HttpContext context)
+        {
+            var user = context.User;
+
+
+            string? userName = context.Request.Headers["UserName"];
+
+            if (userName == "Vishwa")
+            {
+                var isAuthentionBefore = context.User.Identity?.IsAuthenticated;
+
+                var claims = new List<Claim>
+                     {
+                            new Claim(ClaimTypes.Name, "Vishwa"),
+                            new Claim(ClaimTypes.HomePhone, "123-456-7890"),
+                            new Claim(ClaimTypes.Email, "vishwa@example.com"),
+                            new Claim(ClaimTypes.Country, "India")
+                     };
+
+                var identity = new ClaimsIdentity(claims, "CustomAuthentication");
+                context.User = new ClaimsPrincipal(identity);
+
+                var isAuthentionAfter = context.User.Identity?.IsAuthenticated;
+
+            }
+
+            await _next(context);
+        }
+    }
+}
