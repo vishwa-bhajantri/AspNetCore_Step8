@@ -1,9 +1,13 @@
+using Project_Step8.Interfaces;
 using Project_Step8.Middleware;
+using Project_Step8.Services;
 using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+
+builder.Services.AddScoped<IAuthenticationCookieService, AuthenticationCookieService>();
 
 builder.Services.AddEndpointsApiExplorer();
 
@@ -52,7 +56,12 @@ app.UseSwaggerUI();
 
 app.UseHttpsRedirection();
 
-app.UseMiddleware<CustomAuthenticationMiddleware>();
+app.UseAuthentication();//if isAuthencated is true, then no need to call the middleware, if isAuthencated is false, then call the middleware to authenticate the user.
+
+//if the user is authenticated, no need to call the middleware, if not authenticated, then call the middleware to authenticate the user.
+
+app.UseWhen((context) => context.User.Identity?.IsAuthenticated != true, app => { app.UseMiddleware<CustomAuthenticationMiddleware>(); });
+//app.UseMiddleware<CustomAuthenticationMiddleware>();
 
 app.MapControllers();
 

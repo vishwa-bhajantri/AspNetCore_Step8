@@ -14,8 +14,12 @@ namespace Project_Step8.Controllers
                 return Unauthorized("Invalid user.");
             }
 
+            string cookie = HttpContext.Request.Cookies[".AspNetCore.Cookies"];
+
+            return Ok(cookie);
+
             //HttpContext.Request.Headers["CompanyName"] = "Misard";
-            return Ok("Pass the Header as Company Name Misard");
+            //return Ok("Pass the Header as Company Name Misard");
         }
     }
     
