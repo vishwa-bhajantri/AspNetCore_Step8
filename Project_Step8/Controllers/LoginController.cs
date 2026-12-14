@@ -21,6 +21,26 @@ namespace Project_Step8.Controllers
             //HttpContext.Request.Headers["CompanyName"] = "Misard";
             //return Ok("Pass the Header as Company Name Misard");
         }
-    }
     
+
+ 
+        [HttpPost("SignInJWT")]
+        public IActionResult SignInJWT([FromHeader] string userName)
+        {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                return Ok("User is already authenticated.");
+            }
+
+            string token = Response.Headers["Authorization"].FirstOrDefault();
+
+            if(string.IsNullOrEmpty(token))
+            {
+                return Unauthorized("Invalid user.");
+            }
+
+            return Ok(new { AccessToken = token });
+        }
+    }
+
 }
